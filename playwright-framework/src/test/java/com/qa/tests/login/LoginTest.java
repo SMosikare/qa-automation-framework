@@ -29,4 +29,32 @@ public class LoginTest extends BaseTest {
                 "Login was unsuccessful"
         );
     }
+
+    @Test
+    public void verifyLoginWithInvalidCredentials() {
+
+        // Open the application
+        page.navigate("https://www.saucedemo.com/");
+
+        // Create LoginPage object
+        LoginPage loginPage = new LoginPage(page);
+
+        // Enter invalid credentials
+        loginPage.enterUsername("invalid_user");
+        loginPage.enterPassword("wrong_password");
+
+        // Click login
+        loginPage.clickLogin();
+
+        // Capture the error message
+        String actualErrorMessage = loginPage.getErrorMessage();
+
+        // Verify the expected error message
+        Assert.assertTrue(
+                actualErrorMessage.contains(
+                        "Username and password do not match"
+                ),
+                "Expected login error message was not displayed"
+        );
+    }
 }

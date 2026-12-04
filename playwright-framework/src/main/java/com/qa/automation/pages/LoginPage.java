@@ -20,4 +20,8 @@ public class LoginPage extends BasePage {
         page.locator("#login-button").click();
     }
 
+    public String getErrorMessage() {
+        return page.locator("[data-test='error']").textContent();
+    }
+
 }

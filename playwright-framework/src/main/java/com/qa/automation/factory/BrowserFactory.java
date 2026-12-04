@@ -1,11 +1,7 @@
-
 package com.qa.automation.factory;
 
-import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.BrowserContext;
-import com.microsoft.playwright.BrowserType;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.*;
+import com.qa.automation.config.ConfigReader;
 
 public class BrowserFactory {
 
@@ -18,13 +14,39 @@ public class BrowserFactory {
 
         playwright = Playwright.create();
 
-        browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions()
-                        .setHeadless(false)
+        // Read browser configuration
+        String browserName = ConfigReader.getProperty("browser");
+        boolean headless = Boolean.parseBoolean(
+                ConfigReader.getProperty("headless")
         );
 
-        context = browser.newContext();
+        // Configure browser launch options
+        BrowserType.LaunchOptions options =
+                new BrowserType.LaunchOptions()
+                        .setHeadless(headless);
 
+        // Launch the selected browser
+        switch (browserName.toLowerCase()) {
+
+            case "chromium":
+                browser = playwright.chromium().launch(options);
+                break;
+
+            case "firefox":
+                browser = playwright.firefox().launch(options);
+                break;
+
+            case "webkit":
+                browser = playwright.webkit().launch(options);
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Unsupported browser: " + browserName
+                );
+        }
+
+        context = browser.newContext();
         page = context.newPage();
     }
 
