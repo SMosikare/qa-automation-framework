@@ -1,27 +1,31 @@
 package com.qa.automation.pages;
 
 import com.microsoft.playwright.Page;
+import com.qa.automation.locators.LoginLocators;
 
 public class LoginPage extends BasePage {
 
+    private final LoginLocators locators;
+
     public LoginPage(Page page) {
         super(page);
+        this.locators = new LoginLocators(page);
     }
 
     public void enterUsername(String username) {
-        page.locator("#user-name").fill(username);
+        actions.fill(locators.usernameInput(), username);
     }
 
     public void enterPassword(String password) {
-        page.locator("#password").fill(password);
+        actions.fill(locators.passwordInput(), password);
     }
 
     public void clickLogin() {
-        page.locator("#login-button").click();
+        actions.click(locators.loginButton());
     }
 
     public String getErrorMessage() {
-        return page.locator("[data-test='error']").textContent();
+        return actions.textContent(locators.errorMessage());
     }
 
 }

@@ -1,6 +1,7 @@
 package com.qa.tests.login;
 
 import com.qa.automation.pages.LoginPage;
+import com.qa.automation.utils.ScreenshotUtils;
 import com.qa.tests.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -22,6 +23,8 @@ public class LoginTest extends BaseTest {
 
         // Click the login button
         loginPage.clickLogin();
+
+        ScreenshotUtils.takeScreenshot(page, "Application after successful login");
 
         // Verify successful login
         Assert.assertTrue(
@@ -48,6 +51,8 @@ public class LoginTest extends BaseTest {
 
         // Capture the error message
         String actualErrorMessage = loginPage.getErrorMessage();
+
+        ScreenshotUtils.takeScreenshot(page, "Invalid login validation message");
 
         // Verify the expected error message
         Assert.assertTrue(
