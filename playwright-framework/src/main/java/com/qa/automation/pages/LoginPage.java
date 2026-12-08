@@ -24,7 +24,14 @@ public class LoginPage extends BasePage {
         actions.click(locators.loginButton());
     }
 
+    public void login(String username, String password) {
+        enterUsername(username);
+        enterPassword(password);
+        clickLogin();
+    }
+
     public String getErrorMessage() {
+        actions.waitForVisible(locators.errorMessage());
         return actions.textContent(locators.errorMessage());
     }
 
